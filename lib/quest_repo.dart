@@ -11,8 +11,6 @@ class QuestRepo {
         .from('active_quests')
         .select('id, brand_id, value, expires_at, brands(name)');
 
-    final List<Quest> quests = response.map((q) => Quest.fromJson(q)).toList();
-
-    return quests;
+    return response.map((q) => Quest.fromJson(q)).toList();
   }
 }
