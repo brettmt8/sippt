@@ -9,7 +9,7 @@ class ShopRepo {
   Future<List<Shop>> fetchShopsByBrandId(int brandId) async {
     final response = await client
         .from('shops')
-        .select('id, brand_id, address, latitude, longitude, brands(id, name)')
+        .select('id, brand_id, address, latitude, longitude, brands(name)')
         .eq('brand_id', brandId);
 
     return response.map((s) => Shop.fromJson(s)).toList();
